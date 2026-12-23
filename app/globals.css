@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  /* Raw brand palette — only for surfaces that don't switch with the theme
+     (SiteHeader, chart tooltip: always bg-brand-black). Everything else uses tokens. */
+  --color-brand-primary: #e6e1cb;
+  --color-brand-black: #111111;
+  --color-gray-secondary: #c8c8c8;
+  /* Semantic tokens — values live in :root / .dark below. See CLAUDE.md > Branding. */
+  --color-surface-page: var(--surface-page);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink-heading: var(--ink-heading);
+  --color-ink-accent: var(--ink-accent);
+  --color-ink-body: var(--ink-body);
+  --color-ink-meta: var(--ink-meta);
+  --color-ink-hover: var(--ink-hover);
+  --color-ink-hover-meta: var(--ink-hover-meta);
+  --color-line-strong: var(--line-strong);
+  --color-line-subtle: var(--line-subtle);
+  --color-surface-header: var(--surface-header);
+  --color-ink-header: var(--ink-header);
+  --color-ink-header-meta: var(--ink-header-meta);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  /* Every ink-* value must reach 7:1 on every surface-* it can sit on, and line-strong
+     3:1 — verify with `python3 scripts/check_contrast.py` after any change here. */
+  --surface-page: #f5f2e8;
+  --surface-raised: #ffffff;
+  --surface-hover: #111111;
+  --ink-heading: #111111;
+  --ink-accent: #111111;
+  --ink-body: #111111;
+  --ink-meta: #3f3f46;
+  --ink-hover: #e6e1cb;
+  --ink-hover-meta: #c8c8c8;
+  --line-strong: #111111;
+  --line-subtle: rgb(17 17 17 / 0.1);
+  /* SiteHeader — mirrors surface-raised / ink-heading / ink-meta; its bottom rule uses line-subtle */
+  --surface-header: #ffffff;
+  --ink-header: #111111;
+  --ink-header-meta: #3f3f46;
+
+  --background: var(--surface-page);
+  --foreground: var(--ink-heading);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: var(--ink-meta);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--line-strong);
+  --input: var(--line-strong);
+  --ring: var(--ink-accent);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --surface-page: #1c1c1c;
+  --surface-raised: #242424;
+  --surface-hover: #2e2e2e;
+  --ink-heading: #ffffff;
+  --ink-accent: #e6e1cb;
+  --ink-body: #c8c8c8;
+  --ink-meta: #bdbdbd;
+  --ink-hover: #e6e1cb;
+  --ink-hover-meta: #bdbdbd;
+  --line-strong: #767676;
+  --line-subtle: rgb(255 255 255 / 0.1);
+  --surface-header: #242424;
+  --ink-header: #bdbdbd; /* same gray as the nav link: chrome stays quieter than the cream page H1 */
+  --ink-header-meta: #bdbdbd;
+
+  --background: var(--surface-page);
+  --foreground: var(--ink-heading);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: var(--ink-meta);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: var(--line-strong);
+  --input: var(--line-strong);
+  --ring: var(--ink-accent);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring;
+  }
+  /* Keyboard focus, sitewide: a solid 3px ring in the accent ink, offset so it stays
+     visible next to dark fills (e.g. the pressed chart toggle, which is #111 in light) */
+  :focus-visible {
+    outline: 3px solid var(--ink-accent);
+    outline-offset: 2px;
+  }
+  /* Script/skip-link targets (main, the H1 after Back to top) aren't controls, so no ring */
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  body {
+    @apply bg-surface-page text-ink-body;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* "Skip to content" (app/layout.js). Unlayered so it beats the link's utility classes:
+   screen-reader-only until focused (screen readers always see it), then shown over the
+   top-left corner. */
+.skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+}
